@@ -15,3 +15,14 @@ jobs:
       - uses: actions/checkout@v4
       - run: make CXX=${{ matrix.compiler }} test
       - run: make CXX=${{ matrix.compiler }} sanitize
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y freeglut3-dev libgl1-mesa-dev libglu1-mesa-dev xvfb xauth
+      - run: make app
+      - run: make smoke
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OpenGL-framebuffers
+          path: build/*.ppm
