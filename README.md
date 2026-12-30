@@ -4,6 +4,10 @@
 
 A modernized educational **C++17 / OpenGL / FreeGLUT** project based on three computer graphics coursework concepts: Digital Differential Analyzer (DDA), midpoint/Bresenham line rasterization, and 2D house geometry.
 
+[**Open the interactive live demo ↗**](https://musfiq53062.github.io/OpenGL-Rasterization-Lab/) · [Native source](src/main.cpp)
+
+The browser companion provides editable coordinates, selectable line modes, presets, animation, pixel-count comparison and a 2D house scene using Canvas. It is independent of native FreeGLUT, with tests comparing its pixel arrays exactly against the compiled C++ core.
+
 ## Features
 
 - Deterministic DDA via exact rational sampling instead of dividing by slope.
@@ -47,6 +51,7 @@ On Windows, use a C++17 compiler and FreeGLUT development libraries (for example
 ```sh
 make test
 make sanitize
+make web-test  # requires Node.js 22+; compares JS and native C++ arrays
 # Linux headless OpenGL test (install xvfb and xauth first)
 make smoke
 ```

@@ -19,3 +19,9 @@ smoke: app
 	xvfb-run -a -s "-screen 0 1024x768x24" $(BUILD)/raster_lab --snapshot $(BUILD)/lines.ppm
 	xvfb-run -a -s "-screen 0 1024x768x24" $(BUILD)/raster_lab --house --snapshot $(BUILD)/house.ppm
 	python3 tests/frame_check.py $(BUILD)/lines.ppm $(BUILD)/house.ppm
+.PHONY: web-test
+web-test: $(BUILD)/dump_pixels
+	RASTER_DUMP=$(BUILD)/dump_pixels node --test demo/tests/*.test.mjs
+$(BUILD)/dump_pixels: tests/dump_pixels.cpp include/raster.hpp
+	@mkdir -p $(BUILD)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $< -o $@
